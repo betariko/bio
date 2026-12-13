@@ -407,26 +407,31 @@ ul {
   color: var(--muted);
 }
 
+/* ---------- Selected work (gallery) ----------
+   Kartu: gambar di atas, caption di BAWAH gambar (tidak menimpa).
+   Markup dari script.js:
+   <button class="proj"><img><span class="pt"><b>judul</b><small>deskripsi</small></span></button> */
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  align-items: stretch;
   gap: 0.8rem;
   margin-top: 1rem;
 }
 
-/* Kartu galeri: berlaku untuk .thumb ATAU item langsung di dalam .grid */
-:is(.thumb, .grid > button, .grid > a, .grid > figure) {
+.grid > .proj,
+.thumb {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   margin: 0;
   padding: 0;
   overflow: hidden;
-  border: 0;
+  border: 1px solid var(--border);
   border-radius: 1.1rem;
-  background: var(--primary-soft);
-  aspect-ratio: 4 / 3;
-  color: #fff;
+  background: var(--panel);
+  color: var(--text);
   font: inherit;
   text-align: left;
   cursor: zoom-in;
@@ -435,38 +440,47 @@ ul {
   -webkit-appearance: none;
 }
 
-:is(.thumb, .grid > button, .grid > a, .grid > figure) img {
+.grid > .proj img,
+.thumb img {
+  flex-shrink: 0;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
+  background: var(--primary-soft);
   transition: transform 0.5s ease;
 }
 
-:is(.thumb, .grid > button, .grid > a, .grid > figure):hover img {
+.grid > .proj:hover img,
+.thumb:hover img {
   transform: scale(1.05);
 }
 
-:is(.thumb, .grid > button, .grid > a, .grid > figure) :is(span, figcaption) {
-  position: absolute;
-  inset: auto 0 0 0;
-  z-index: 1;
+.grid > .proj .pt {
+  position: static;
   display: block;
-  padding: 0.55rem 0.8rem;
-  background: rgba(10, 10, 11, 0.88);
-  color: #fff;
-  font-size: 0.82rem;
-  font-weight: 700;
-  line-height: 1.3;
+  flex: 1;
+  padding: 0.65rem 0.75rem 0.8rem;
+  background: transparent;
+  color: var(--text);
 }
 
-:is(.thumb, .grid > button, .grid > a, .grid > figure) em {
+.grid > .proj .pt b {
   display: block;
-  font-style: normal;
-  font-size: 0.7rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.grid > .proj .pt small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.76rem;
   font-weight: 500;
-  color: #fff;
-  opacity: 0.85;
+  line-height: 1.45;
+  color: var(--muted);
 }
 
 .stack {
@@ -693,6 +707,24 @@ ul {
   margin-top: 0.7rem;
   text-align: center;
   font-weight: 600;
+}
+
+#lbCaption p {
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+#lbCaption p em {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primary);
 }
 
 .lb-close {
