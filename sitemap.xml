@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://bio.betariko.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bio.betariko.com/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bio.betariko.com/id.html" />
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://bio.betariko.com/id.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bio.betariko.com/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bio.betariko.com/id.html" />
+    <lastmod>2026-12-13</lastmod>
+  </url>
+</urlset>
