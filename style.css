@@ -414,21 +414,28 @@ ul {
   margin-top: 1rem;
 }
 
-.thumb {
+/* Kartu galeri: berlaku untuk .thumb ATAU item langsung di dalam .grid */
+:is(.thumb, .grid > button, .grid > a, .grid > figure) {
   position: relative;
-  overflow: hidden;
+  display: block;
+  width: 100%;
+  margin: 0;
   padding: 0;
+  overflow: hidden;
   border: 0;
   border-radius: 1.1rem;
   background: var(--primary-soft);
   aspect-ratio: 4 / 3;
   color: #fff;
+  font: inherit;
   text-align: left;
   cursor: zoom-in;
   isolation: isolate;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
-.thumb img {
+:is(.thumb, .grid > button, .grid > a, .grid > figure) img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -436,26 +443,29 @@ ul {
   transition: transform 0.5s ease;
 }
 
-.thumb:hover img {
+:is(.thumb, .grid > button, .grid > a, .grid > figure):hover img {
   transform: scale(1.05);
 }
 
-.thumb span {
+:is(.thumb, .grid > button, .grid > a, .grid > figure) :is(span, figcaption) {
   position: absolute;
   inset: auto 0 0 0;
   z-index: 1;
+  display: block;
   padding: 0.55rem 0.8rem;
   background: rgba(10, 10, 11, 0.88);
+  color: #fff;
   font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
-.thumb em {
+:is(.thumb, .grid > button, .grid > a, .grid > figure) em {
   display: block;
   font-style: normal;
   font-size: 0.7rem;
   font-weight: 500;
+  color: #fff;
   opacity: 0.85;
 }
 
@@ -907,4 +917,3 @@ ul {
 /* ---------- Compact profile row ---------- */
 .avatar { width: 5rem; height: 5rem; }
 .hero h1 { font-size: clamp(1.75rem, 7.5vw, 2.2rem); }
-
