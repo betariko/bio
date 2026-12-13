@@ -15,6 +15,9 @@ const projects = [
   { title: "Production Line OEE", img: "assets/project-oee-web.png", alt: "Production line dashboard with OEE gauge, output per hour and downtime reasons" },
   { title: "ESP32 Sensor Hub", img: "assets/project-esp32hub-web.png", alt: "ESP32 sensor hub dashboard with MQTT nodes, OTA update progress and live sensor readings" },
   { title: "Network Operations Center", img: "assets/project-noc-web.png", alt: "Network operations center dashboard with WAN traffic, link utilization and device status" },
+  { title: "Staff Location Tracker", img: "assets/project-staff-tracker-web.png" },
+  { title: "Switch Monitor", img: "assets/project-switch-map-web.png" },
+  { title: "Network Monitor", img: "assets/project-network-monitor-live-web.png" },
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
