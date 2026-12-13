@@ -2,17 +2,19 @@
    EDIT HERE
    CONTACT.whatsapp : number with country code, digits only, e.g. "6281234567890"
                       (leave "" to use Telegram for the Chat button)
-   projects         : title (shown on the card) + img (screenshot)
+   projects         : title (shown on the card) + img (full image in the lightbox)
+                      thumb (small image on the card) + alt (describes the screenshot)
    ========================================================= */
 const CONTACT = { whatsapp: "", telegram: "betarikodigital" };
 
 const projects = [
-  { title: "WordPress", img: "assets/project-1.png" },
-  { title: "Web Design", img: "assets/project-2.png" },
-  { title: "HTML / CSS", img: "assets/project-3.png" },
-  { title: "WordPress", img: "assets/project-4.png" },
-  { title: "JavaScript", img: "assets/project-5.png" },
-  { title: "Web Design", img: "assets/project-6.png" },
+  { title: "Server Room Monitor", img: "assets/project-serveroom.jpg", alt: "Server room monitoring dashboard with rack temperature heatmap, UPS and AC status" },
+  { title: "Perimeter Security", img: "assets/project-perimeter-web.png", alt: "Perimeter security dashboard with site plan, camera feeds and intrusion event feed" },
+  { title: "Security Operations Center", img: "assets/project-soc-web.png", alt: "Security operations center dashboard with alerts per hour, severity mix and recent incidents" },
+  { title: "SCADA Plant Overview", img: "assets/project-scada-web.png", alt: "SCADA plant overview with reactor process diagram, active alarms and temperature trend" },
+  { title: "Production Line OEE", img: "assets/project-oee-web.png", alt: "Production line dashboard with OEE gauge, output per hour and downtime reasons" },
+  { title: "ESP32 Sensor Hub", img: "assets/project-esp32hub-web.png", alt: "ESP32 sensor hub dashboard with MQTT nodes, OTA update progress and live sensor readings" },
+  { title: "Network Operations Center", img: "assets/project-noc-web.png", alt: "Network operations center dashboard with WAN traffic, link utilization and device status" },
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -50,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("projectGrid").innerHTML = projects
     .map(
       (p, i) => `<button class="thumb" type="button" data-preview="${i}" aria-label="${preview} ${esc(p.title)}">
-        <img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy" />
+        <img src="${esc(p.thumb || p.img)}" alt="${esc(p.alt || p.title)}" loading="lazy" />
         <span>${esc(p.title)}</span></button>`
     )
     .join("");
@@ -59,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!b) return;
     const p = projects[Number(b.dataset.preview)];
     $("lbImg").src = p.img;
-    $("lbImg").alt = p.title;
+    $("lbImg").alt = p.alt || p.title;
     $("lbCaption").textContent = p.title;
     lb.showModal();
   });
